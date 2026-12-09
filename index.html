@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingua Academy | تعلّم الإنجليزية والفرنسية من A1 إلى C2</title>
+<meta name="description" content="تعلّم الإنجليزية والفرنسية خطوة بخطوة من A1 إلى C2 مع دروس وقواعد وامتحانات وألعاب ممتعة.">
+<meta name="theme-color" content="#7155dc">
+<meta property="og:type" content="website"><meta property="og:title" content="Lingua Academy"><meta property="og:description" content="تعلّم الإنجليزية والفرنسية من A1 إلى C2 مع اختبارات وألعاب.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+<section id="authScreen">
+  <div class="auth-card">
+    <div class="logo">Lingua<span>Academy</span> 🌍</div>
+    <h1>أهلاً بيك في عالم اللغات!</h1>
+    <p class="muted">اكتب اسم المستخدم وكلمة المرور، وابدأ رحلتك في تعلم اللغات.</p>
+    <label for="authEmail" class="server-only">الإيميل</label>
+    <input id="authEmail" class="field server-only" type="email" autocomplete="email" placeholder="example@email.com">
+    <label for="authUsername">اسم المستخدم <span class="server-only" style="display:inline">(للحساب الجديد فقط)</span></label>
+    <input id="authUsername" class="field" type="text" autocomplete="username" placeholder="اكتب اسم تختاره">
+    <label for="authPassword">كلمة المرور</label>
+    <input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
+    <button class="btn" style="width:100%" onclick="signIn()">دخول</button>
+    <button class="btn secondary" style="width:100%;margin-top:9px" onclick="signUp()">إنشاء حساب جديد</button>
+    <button class="link-btn server-only" type="button" onclick="Backend.uiForgot()">نسيت كلمة المرور؟</button>
+    <div id="recoveryBox" style="display:none;margin-top:12px"><label for="newPassword">كلمة المرور الجديدة</label><input id="newPassword" class="field" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><button class="btn" style="width:100%" onclick="Backend.uiSetNewPassword()">حفظ كلمة المرور</button></div>
+    <p class="muted" style="font-size:13px;margin-top:10px">بتسجيلك أنت موافق على <a href="privacy.html" target="_blank" rel="noopener">الشروط وسياسة الخصوصية</a>.</p>
+    <p id="authMessage" class="auth-message" role="status"></p>
+    <p class="muted auth-note"><span class="local-only">نسخة تجريبية: الحساب والتقدم محفوظان على نفس الجهاز والمتصفح فقط.</span><span class="server-only" style="display:inline">حسابك ونقاطك محفوظة على الخادم وتظهر على أي جهاز.</span></p>
+  </div>
+</section>
+
+<div id="appShell">
+<header>
+  <div class="logo">Lingua<span>Academy</span> 🌍</div>
+  <div class="points">⭐ <span id="points">0</span> نقطة</div>
+</header>
+
+<main>
+  <!-- الرئيسية -->
+  <section class="page" id="home">
+    <div class="hero">
+      <h1>اتعلم لغة جديدة والعب! 🎮</h1>
+      <p>كل يوم خطوة جديدة تقربك من الطلاقة. اتعلم، اختبر نفسك، واجتز الامتحان عشان تكسب النقاط!</p>
+      <button class="btn" onclick="go('learn')">ابدأ التعلم الآن ←</button>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="emoji">📚</div><h3>المناهج</h3><p class="muted">ابدأ بكورس إنجليزي أو فرنسي متكامل من A1 إلى C2.</p><button class="btn secondary" onclick="go('learn')">افتح المناهج</button></div>
+      <div class="card"><div class="emoji">🌐</div><h3>الترجمة</h3><p class="muted">ترجم الكلمات والجمل بين اللغات.</p><button class="btn secondary" onclick="go('translate')">افتح الترجمة</button></div>
+      <div class="card"><div class="emoji">📖</div><h3>قاموس الكلمات</h3><p class="muted">ابحث في كلمات الوحدات ومعانيها واستمع للنطق.</p><button class="btn secondary" onclick="go('dictionary')">افتح القاموس</button></div>
+      <div class="card"><div class="emoji">🎮</div><h3>منطقة التسلية</h3><p class="muted">6 ألعاب وتحديات لتتعلم وأنت بتلعب.</p><button class="btn secondary" onclick="go('funzone')">العب الآن</button></div>
+      <div class="card"><div class="emoji">🏆</div><h3>إنجازاتك</h3><p class="muted">تابع نقاطك وتقدمك في التعلم.</p><button class="btn secondary" onclick="go('profile')">إنجازاتي</button></div>
+    </div>
+    <section class="daily-gift-card" id="dailyGiftBox" aria-live="polite"></section>
+    <h2>تقدمك في التعلم</h2>
+    <div class="card">
+      <p>الدروس المكتملة: <b id="homeLessons">0</b></p>
+      <div class="progress"><div id="homeProgress"></div></div>
+      <p class="muted">كمل دروسك واختباراتك عشان تفتح إنجازات جديدة.</p>
+    </div>
+  </section>
+
+  <!-- اختيار اللغة -->
+  <section class="page" id="learn">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('home')">← الرئيسية</button></div>
+    <h2>ابدأ كورس اللغة 🌍</h2>
+    <p class="muted">اختار اللغة اللي عايز تتعلمها: الإنجليزية أو الفرنسية.</p>
+    <div class="grid" id="languageCards"></div>
+  </section>
+
+  <!-- المستويات -->
+  <section class="page" id="levels">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('learn')">← اللغات</button></div>
+    <h2 id="levelsTitle">مستويات اللغة</h2>
+    <p class="muted">ابدأ من المستوى الأول، وبعدها اتدرج في التعلم.</p>
+    <div class="grid" id="levelCards"></div>
+  </section>
+
+  <!-- الوحدات -->
+  <section class="page" id="units">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('levels')">← المستويات</button></div>
+    <h2 id="unitsTitle">الوحدات التعليمية</h2>
+    <div id="unitCards"></div>
+  </section>
+
+  <!-- الدرس -->
+  <section class="page" id="lesson">
+    <div class="top-actions">
+      <button class="btn secondary small" onclick="go('units')">← الوحدات</button>
+      <button class="btn secondary small" onclick="go('exams')">الاختبارات</button>
+    </div>
+    <h2 id="lessonTitle">الدرس</h2>
+    <div id="lessonContent"></div>
+  </section>
+
+  <!-- الاختبارات -->
+  <section class="page" id="exams">
+    <h2>ورقة الامتحان 📝</h2>
+    <p class="muted">اختبار متنوع: اختيار من متعدد، صح وغلط، ترجمة من العربية إلى الإنجليزية، وقواعد. النجاح من 80%.</p>
+    <div class="card" id="quizBox">
+      <div id="quizContent"></div>
+    </div>
+  </section>
+
+  <!-- الترجمة -->
+  <section class="page" id="translate">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('home')">← الرئيسية</button></div>
+    <h2>المترجم الذكي 🌐</h2>
+    <div class="card">
+      <label>من لغة</label>
+      <select class="field" id="fromLang">
+        <option value="ar">العربية</option><option value="en">الإنجليزية</option><option value="fr">الفرنسية</option><option value="de">الألمانية</option>
+      </select>
+      <label>إلى لغة</label>
+      <select class="field" id="toLang">
+        <option value="en">الإنجليزية</option><option value="ar">العربية</option><option value="fr">الفرنسية</option><option value="de">الألمانية</option>
+      </select>
+      <textarea class="field" id="translateText" rows="4" placeholder="اكتب النص هنا..."></textarea>
+      <button class="btn" onclick="translateNow()">ترجم النص</button>
+      <div id="translateResult" class="card" style="margin-top:15px;display:none"></div>
+      <p class="muted">الترجمة تعتمد على خدمة خارجية وقد لا تكون دقيقة في كل السياقات.</p>
+    </div>
+  </section>
+
+  <!-- القاموس -->
+  <section class="page" id="dictionary">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('home')">← الرئيسية</button></div>
+    <h2>قاموس Lingua Academy 📖</h2>
+    <p class="muted">ابحث بالإنجليزية أو العربية في كلمات وحدات اللغة المختارة.</p>
+    <input class="field" id="dictionarySearch" type="search" placeholder="اكتب كلمة أو معناها..." oninput="renderDictionary(this.value)">
+    <p id="dictionaryCount" class="muted"></p>
+    <div id="dictionaryResults" class="vocab-grid"></div>
+  </section>
+
+  <!-- منطقة التسلية -->
+  <section class="page" id="funzone">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('home')">← الرئيسية</button></div>
+    <div class="fun-hero"><span class="fun-kicker">LINGUA ARCADE</span><h2>🎮 مدينة التسلية والتحديات</h2><p>اختار لعبتك، ارفع مستواك، واجمع نقاط التسلية!</p><div class="fun-score">⭐ رصيد ألعابك: <b id="gamePoints">0</b></div><label class="game-language-label" for="funGameLanguage">لغة التحدي</label><select id="funGameLanguage" class="field game-language-select" onchange="setFunGameLanguage(this.value)"><option value="en">English · الإنجليزية</option><option value="fr">Français · الفرنسية</option><option value="de">Deutsch · الألمانية</option><option value="ar">العربية</option></select></div>
+    <div class="game-hub-grid">
+      <button class="game-tile" onclick="launchFunGame('builder')"><span class="game-art art-letters">Aa</span><b>Word Builder</b><small>رتّب الحروف واكتشف الكلمة</small><em>كلمات · 5 جولات</em></button>
+      <button class="game-tile" onclick="launchFunGame('quick')"><span class="game-art art-speed">⏱</span><b>Quick Quiz</b><small>اختبر سرعتك قبل انتهاء الوقت</small><em>سرعة · 30 ثانية</em></button>
+      <button class="game-tile" onclick="launchFunGame('memory')"><span class="game-art art-memory">▦</span><b>Memory Match</b><small>طابق الكلمة مع معناها</small><em>ذاكرة · 6 أزواج</em></button>
+      <button class="game-tile" onclick="launchFunGame('detective')"><span class="game-art art-detective">🔎</span><b>Word Detective</b><small>اكتشف الكلمة المناسبة في الجملة</small><em>ألغاز · 5 أدلة</em></button>
+      <button class="game-tile" onclick="launchFunGame('puzzle')"><span class="game-art art-puzzle">✦</span><b>Word Puzzle</b><small>حل اللغز من المعنى والتلميح</small><em>تفكير · 5 ألغاز</em></button>
+      <button class="game-tile" onclick="launchFunGame('adventure')"><span class="game-art art-world">🌍</span><b>World Adventure</b><small>عدّي مواقف السفر والحياة اليومية</small><em>مغامرة · 5 محطات</em></button>
+    </div>
+    <section id="activeGame" class="active-game card" hidden></section>
+    <p class="muted game-footnote">نقاط الألعاب منفصلة عن نقاط امتحانات الوحدات، ولا تفتح أو تغيّر نتائج الامتحانات.</p>
+  </section>
+
+  <!-- أكاديمية التدريب العملي -->
+  <section class="page" id="trainingLab">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('lesson')">← العودة إلى الدرس</button></div>
+    <h2 id="trainingTitle">أكاديمية التدريب العملي</h2>
+    <p class="muted" id="trainingIntro">تدرب على استخدام ما تعلمته في الوحدة.</p>
+    <div class="card training-workspace" id="trainingWorkspace">
+      <p>اختر أحد تدريبات أكاديمية التدريب العملي من داخل الدرس.</p>
+    </div>
+  </section>
+
+  <!-- الفيديوهات -->
+<!-- الحساب والإنجازات -->
+  <section class="page" id="profile">
+    <div class="top-actions"><button class="btn secondary small" onclick="go('home')">← الرئيسية</button></div>
+    <h2>حسابك وإنجازاتك 🏆</h2>
+    <div class="card"><p id="accountEmail" class="muted"></p><button class="btn secondary" onclick="signOut()">تسجيل الخروج</button></div>
+    <div class="grid">
+      <div class="card"><div class="emoji">⭐</div><h3 id="profilePoints">0</h3><p class="muted">إجمالي النقاط</p></div>
+      <div class="card"><div class="emoji">📚</div><h3 id="profileLessons">0</h3><p class="muted">الدروس المكتملة</p></div>
+      <div class="card"><div class="emoji">🎯</div><h3 id="profileTests">0</h3><p class="muted">الاختبارات المكتملة</p></div>
+    </div>
+    <h2>شاراتك</h2>
+    <div class="card" id="badges"></div>
+    <button class="btn secondary" onclick="resetProgress()">إعادة ضبط التقدم</button>
+  <button class="btn secondary" style="color:#c0392b" onclick="deleteAccount()">حذف حسابي نهائيًا</button>
+  <p class="muted" style="font-size:13px"><a href="privacy.html" target="_blank" rel="noopener">الخصوصية والشروط</a></p>
+    <p class="muted">هذه نسخة تجريبية تحفظ تقدمك على نفس الجهاز والمتصفح فقط.</p>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <button onclick="go('home')" data-page="home"><span>🏠</span>الرئيسية</button>
+  <button onclick="go('learn')" data-page="learn"><span>📚</span>التعلم</button>
+  <button onclick="go('translate')" data-page="translate"><span>🌐</span>الترجمة</button>
+  <button onclick="go('funzone')" data-page="funzone"><span>🎮</span>التسلية</button>
+  <button onclick="go('profile')" data-page="profile"><span>👤</span>حسابي</button>
+</nav>
+
+<footer>Lingua Academy © تعلم كل يوم، خطوة جديدة.</footer>
+</div><!-- /appShell -->
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
+<script src="data/course-data.js" defer></script>
+<script src="data/grammar-a1.js" defer></script>
+<script src="data/grammar-a2.js" defer></script>
+<script src="js/backend.js" defer></script>
+<script src="js/app-core.js" defer></script>
+<script src="js/lessons.js" defer></script>
+<script src="js/games.js" defer></script>
+<script src="js/exams-teacher.js" defer></script>
+<script src="js/app-extras.js" defer></script>
+<script src="js/boost.js" defer></script>
+</body>
+</html>
